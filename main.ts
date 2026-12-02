@@ -15,7 +15,7 @@ function toBool(v){if(typeof v=='boolean')return v;if(typeof v=='number')return!
 function chk(n){if(!isFinite(n))throw N;return n}
 const tr=x=>{x=toNum(x);return isFinite(x)?x-x%1:x}
 function s2d(y,m,d){y=tr(y);m=tr(m);d=tr(d);if(y>=0&&y<1900)y+=1900;let t=y*12+m-1;y=Math.floor(t/12);m=t-y*12+1;if(y>=0&&y<100)throw N;if(y==1900&&m==2&&d==29)return 60;let f=Date.UTC(y,m-1,d),s=Math.round((f-B0)/864e5)+1;if(f>=B0+50976e5)s++;if(s<0||s>2958465)throw N;return s}
-function d2s(s){s=tr(s);if(s<0||s>2958465)throw N;if(s==60)return[1900,2,29];if(!s)return[1900,1,0];return new Date(B0+(s-1-(s>60?1:0))*864e5).toISOString().slice(0,10).split('-').map(Number)}
+function d2s(s){s=Math.floor(toNum(s));if(s<0||s>2958465)throw N;if(s==60)return[1900,2,29];if(!s)return[1900,1,0];return new Date(B0+(s-1-(s>60?1:0))*864e5).toISOString().slice(0,10).split('-').map(Number)}
 let cells={},memo={};
 function val(a,b){let ref=b==null?a:CL(a)+b,m=memo[ref];if(m!==undefined){if(m===1)throw'#CIRC!';if('e'in m)throw m.e;return m.v}let c=cells[ref];if(c===undefined){memo[ref]={v:undefined};return}memo[ref]=1;try{let v;if(c[0]=='=')v=ev(parse(c.slice(1)));else v=typed(c);memo[ref]={v};return v}catch(e){throw(memo[ref]={e:typeof e=='string'?e:V}).e}}
 const RR=/^\$?([A-Za-z]+)\$?([0-9]+)$/;
